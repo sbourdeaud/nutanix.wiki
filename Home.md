@@ -1,4 +1,4 @@
-# Welcome to my Nutanix PoSH coding wiki!
+# Nutanix PoSH coding wiki
 
 ## New this week (Oct 8th 2018):
 
