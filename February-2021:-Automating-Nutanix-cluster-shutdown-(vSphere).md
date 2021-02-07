@@ -23,3 +23,6 @@ Run it simply with the -cluster parameter pointing at your Nutanix cluster (usin
 
 To restart the Nutanix cluster and vCenter VM, once you have powered on all your hosts via IPMI using the IP information displayed previously, start a ping on a CVM until it comes back for a minute or two, then run the script again with the -start parameter:
 
+![](https://i.imgur.com/WxyAhKe.png)
+![](https://i.imgur.com/6IA1kBo.png)
+
