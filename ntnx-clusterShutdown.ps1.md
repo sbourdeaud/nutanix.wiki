@@ -18,3 +18,8 @@ Doing this manually can take a little while and is prone to errors.
 In comes ntnx-clusterShutdown.ps1 which helps you with all of the above.
 Run it simply with the -cluster parameter pointing at your Nutanix cluster (using the Prism Element fqdn or IP address) and voilà:
 
+![](https://i.imgur.com/wgImEIQ.png)
+![](https://i.imgur.com/Wt9SwC0.png)
+
+To restart the Nutanix cluster and vCenter VM, once you have powered on all your hosts via IPMI using the IP information displayed previously, start a ping on a CVM until it comes back for a minute or two, then run the script again with the -start parameter:
+
