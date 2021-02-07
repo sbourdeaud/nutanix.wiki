@@ -1,3 +1,5 @@
+Thanks to JasonTerpstra@zycomtec.com for helping out with testing and sorting out the latest version of the script.
+
 Want to shutdown completely your vSphere based Nutanix cluster?
 Not sure what process to follow or you want to delegate it to a level 1 team, or you want to schedule it yourself?
 
