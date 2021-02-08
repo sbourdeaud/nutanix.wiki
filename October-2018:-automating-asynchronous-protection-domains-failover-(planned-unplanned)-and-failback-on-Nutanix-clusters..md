@@ -2,7 +2,7 @@
 
 ## New this week (Oct 8th 2018):
 
-* Published Invoke-AsyncDr.ps1: this script can be used to trigger one or more protection domain migration (for planned failovers) or activation (for unplanned failovers).  I re-used a lot of the code already in Invoke-VdiDr.ps1 (which is meant for Horizon View on Nutanix DR).  Invoke-AsyncDr.ps1 has three main workflows:
+* Published [Invoke-AsyncDr.ps1](https://github.com/sbourdeaud/nutanix/blob/master/prism/prism-element/Invoke-AsyncDr.ps1): this script can be used to trigger one or more protection domain migration (for planned failovers) or activation (for unplanned failovers).  I re-used a lot of the code already in Invoke-VdiDr.ps1 (which is meant for Horizon View on Nutanix DR).  Invoke-AsyncDr.ps1 has three main workflows:
 
     -migrate: for planned failovers (both sites are up and you just want to move VMs). This will trigger a migration on the protection domains you specify, or all active protection domains if none are specified. Once the migration has been triggered, this will: (1)shutdown all VMs in the protection domain(s), (2)sync up the data with the remote site (the script gets the remote site from the schedule on the protection domain), (3)unregister the VMs at the source and (4)register the VMs no the remote site.  You can choose to power on the VMs at the remote site with the -powerOnVms parameter (the workflow assumes the Prism credentials are the same at the source and remote site).
 
