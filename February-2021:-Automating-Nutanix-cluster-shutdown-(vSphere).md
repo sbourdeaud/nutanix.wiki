@@ -17,7 +17,7 @@ To power it back on you will need your IPMI IP addresses and you will have to:
 4. Restart all your UVMs by connecting to vCenter and powering them on
 
 Doing this manually can take a little while and is prone to errors.
-In comes ntnx-clusterShutdown.ps1 which helps you with all of the above.
+In comes [ntnx-clusterShutdown.ps1](https://github.com/sbourdeaud/nutanix/blob/master/vmware/esxi/ntnx-clusterShutdown.ps1) which helps you with all of the above.
 Run it simply with the -cluster parameter pointing at your Nutanix cluster (using the Prism Element fqdn or IP address) and voilà:
 
 ![](https://i.imgur.com/wgImEIQ.png)
