@@ -87,3 +87,12 @@ Example:
 ./invoke-MaFailover.ps1 -cluster mynutanixcluster1.local -prismCreds MyNutanixCredentials -vcenterCreds MyVcenterCredentials -cvmCreds MyCvmCredentials -action shutdown
 In addition to all the steps ran for failing over protection domains and moving ESXi hosts in maintenance mode, the script will:
 1.	Send the VMhost shutdown command for all ESXi hosts in the given Nutanix cluster thru vCenter.
+
+# Recovering replication after cluster has been restarted:
+If you previously used the maintenance or shutdown action command with the script, you will need to perform the following actions to recover service and come back to the initial situation:
+1.	Power on all hosts using IPMIs (IPMI IP addresses are displayed as part of the script output when you use the shutdown action)
+2.	Move the ESXi hosts out of maintenance mode in vCenter
+3.	Power on CVMs on the ESXi hosts
+4.	SSH to a CVM and run the cluster start command.
+5.	Re-enable replication for all protection domains (you can use the -reEnableOnly parameter with the script to facilitate that if you have a lot of protection domains)
+6.	Migrate/Failover protection domains to where they were initially using the script
