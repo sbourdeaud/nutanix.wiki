@@ -1,5 +1,6 @@
 # 2021
 ## February
+[Automating-vSphere-Metro-Availability-failovers,-maintenance-mode,-shutdown-and-re-enable](https://github.com/sbourdeaud/nutanix/wiki/February-2021:-Automating-vSphere-Metro-Availability-failovers,-maintenance-mode,-shutdown-and-re-enable)
 [Automating-Nutanix-cluster-shutdown-(vSphere)](https://github.com/sbourdeaud/nutanix/wiki/February-2021:-Automating-Nutanix-cluster-shutdown-(vSphere))
 # 2018
 ## October
