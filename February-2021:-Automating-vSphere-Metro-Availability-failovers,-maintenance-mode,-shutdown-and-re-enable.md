@@ -100,19 +100,19 @@ If you previously used the maintenance or shutdown action command with the scrip
 # Example output for maintenance mode execution:
 In the first step, the script checks it can connect to all components and that everything is in order:
 ![step1](https://i.imgur.com/xqpaNi1.png)
-![step1-2](https://imgur.com/m5dwOl7)
+![step1-2](https://i.imgur.com/m5dwOl7.png)
 It then figures out which compute cluster those hosts belong to:
-![step2](https://imgur.com/60gESWG)
+![step2](https://i.imgur.com/60gESWG.png)
 And then moves on to update DRS rules and wait for VMs to be moved:
-![step3](https://imgur.com/l4SxdUI)
+![step3](https://i.imgur.com/l4SxdUI.png)
 Then processes the protection domains on the Nutanix cluster to move them to the other cluster (it does assume they are protected by a witness):
-![step4](https://imgur.com/yWE27ct)
-![step5](https://imgur.com/XjpkZf8)
+![step4](https://i.imgur.com/yWE27ct.png)
+![step5](https://i.imgur.com/XjpkZf8.png)
 After that, it checks if there are any remaining VMs that need to be shut down:
-![step6](https://imgur.com/mx0ZNJa)
+![step6](https://i.imgur.com/mx0ZNJa.png)
 And sends the cluster shutdown command:
-![step7](https://imgur.com/JHsc4Ga)
+![step7](https://i.imgur.com/JHsc4Ga.png)
 And waits for the Nutanix cluster to report that it shut down correctly:
-![step8](https://imgur.com/fCg3oia)
+![step8](https://i.imgur.com/fCg3oia.png)
 Before putting the ESXi hosts in maintenance mode and cleaning things up:
-![step9](https://imgur.com/2UwB3m8)
+![step9](https://i.imgur.com/2UwB3m8.png)
