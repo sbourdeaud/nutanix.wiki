@@ -10,6 +10,7 @@ It contains a number of pre-checks such as making sure that no hosts are down or
 If you then want to also place the hosts in maintenance and even shut them down, it will make sure that all non-metro protected virtual machines are powered off first.
 After powering your cluster back up, you can also use it to re-enable all metro replication, and of course, move your protection domains back where they belong.
 
+# Pre-requisites
 For simple planned failovers (without maintenance mode or shutdown), the script will work with PowerShell Core (any version) or PowerShell 5.0 and above.
 For failovers with maintenance mode or shutdown, the script requires to run on a Windows machine with either PowerShell Core or PowerShell 5.0 and above.
 
