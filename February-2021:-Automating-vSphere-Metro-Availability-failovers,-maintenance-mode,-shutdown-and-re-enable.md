@@ -4,7 +4,7 @@ Synchronous replication is done at the storage container/datastore level, and yo
 This solution does come with its own limitations though, the main one being on the total number of files that can be stored into a metro enabled container. This is mostly to avoid penalizing performance when snapshots are taken every 4 hours (snapshots are required to not have to replicate everything from scratch when you failback; instead, synchronization is resumed after having been interrupted from the last snapshot).
 
 This means that in large enterprise environments, you may end up with dozens of metro enabled storage containers, and failing them back and forth in the event of a datacenter maintenance or simply for testing purposes can become tedious and error prone.
-In comes automation with Invoke-MaFailover.ps1.
+In comes automation with [invoke-MaFailover.ps1](https://github.com/sbourdeaud/nutanix/blob/master/vmware/esxi/invoke-MaFailover.ps1).
 This script lets you failover one or multiple metro enabled storage containers/protection domains without service interruption for planned maintenance or DR test purposes.  
 It contains a number of pre-checks such as making sure that no hosts are down or that a software upgrade is not in progress.  It then uses DRS to move virtual machines from one group of hosts to another, lets you reset DRS overrides if there are any in place, and moves powered off VMs automatically.
 If you then want to also place the hosts in maintenance and even shut them down, it will make sure that all non-metro protected virtual machines are powered off first.
