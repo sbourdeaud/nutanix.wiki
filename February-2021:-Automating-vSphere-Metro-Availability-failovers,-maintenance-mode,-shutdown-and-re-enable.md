@@ -99,7 +99,7 @@ If you previously used the maintenance or shutdown action command with the scrip
 
 # Example output for maintenance mode execution:
 In the first step, the script checks it can connect to all components and that everything is in order:
-![step1](https://imgur.com/xqpaNi1)
+![step1](https://i.imgur.com/xqpaNi1.png)
 ![step1-2](https://imgur.com/m5dwOl7)
 It then figures out which compute cluster those hosts belong to:
 ![step2](https://imgur.com/60gESWG)
