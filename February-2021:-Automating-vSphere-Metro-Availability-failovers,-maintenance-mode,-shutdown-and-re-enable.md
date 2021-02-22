@@ -96,3 +96,23 @@ If you previously used the maintenance or shutdown action command with the scrip
 4.	SSH to a CVM and run the cluster start command.
 5.	Re-enable replication for all protection domains (you can use the -reEnableOnly parameter with the script to facilitate that if you have a lot of protection domains)
 6.	Migrate/Failover protection domains to where they were initially using the script
+
+# Example output for maintenance mode execution:
+In the first step, the script checks it can connect to all components and that everything is in order:
+![step1](https://imgur.com/xqpaNi1)
+![step1-2](https://imgur.com/m5dwOl7)
+It then figures out which compute cluster those hosts belong to:
+![step2](https://imgur.com/60gESWG)
+And then moves on to update DRS rules and wait for VMs to be moved:
+![step3](https://imgur.com/l4SxdUI)
+Then processes the protection domains on the Nutanix cluster to move them to the other cluster (it does assume they are protected by a witness):
+![step4](https://imgur.com/yWE27ct)
+![step5](https://imgur.com/XjpkZf8)
+After that, it checks if there are any remaining VMs that need to be shut down:
+![step6](https://imgur.com/mx0ZNJa)
+And sends the cluster shutdown command:
+![step7](https://imgur.com/JHsc4Ga)
+And waits for the Nutanix cluster to report that it shut down correctly:
+![step8](https://imgur.com/fCg3oia)
+Before putting the ESXi hosts in maintenance mode and cleaning things up:
+![step9](https://imgur.com/2UwB3m8)
