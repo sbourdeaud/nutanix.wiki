@@ -1,7 +1,7 @@
 Metro Availability clusters on vSphere are a great way to combine RPO 0 with minimal RTO as well. They consist of having two separate Nutanix storage clusters which are combined into a single HA/DRS compute cluster in vCenter.
 Synchronous replication is done at the storage container/datastore level, and you can have active/standby container pairs on each site if you want.  You can even include non-metro protected virtual machines in the same cluster, simply by placing them into different storage containers/datastores.
 
-This solution does come with its own limitations though, the main one being on the total number of files that can be stored into a metro enabled container. This is mostly to avoid penalizing performance when snapshots are taken every 4 hours (snapshots are required to not have to replicate everything from scratch when you failback; instead, synchronization is resumed after having been interrupted from the last snapshot).
+This solution does come with its own limitations though, the main one being on the total number of files that can be stored into a metro enabled container. This is mostly to avoid penalizing performance when snapshots are taken every 6 hours (snapshots are required to not have to replicate everything from scratch when you failback; instead, synchronization is resumed after having been interrupted from the last snapshot).
 
 This means that in large enterprise environments, you may end up with dozens of metro enabled storage containers, and failing them back and forth in the event of a datacenter maintenance or simply for testing purposes can become tedious and error prone.
 In comes automation with [invoke-MaFailover.ps1](https://github.com/sbourdeaud/nutanix/blob/master/vmware/esxi/invoke-MaFailover.ps1).
