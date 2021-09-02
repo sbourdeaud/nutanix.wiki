@@ -32,23 +32,23 @@ You can pre-create credential files which will be encrypted and only readable by
 The same vCenter server must be registered in Prism for both Nutanix clusters which make up the metro availability cluster.
 
 The DRS cluster in vCenter must have DRS host groups named as follows :
-•	DRS_HG_MA_<Nutanix cluster name>
+•	DRS_HG_MA__<Nutanix cluster name>_
 The DRS cluster in vCenter must have vm groups named as follows :
-•	DRS_VM_MA__<datastore name>
+•	DRS_VM_MA___<datastore name>_
 The DRS cluster in vCenter must have DRS rules named as follows :
-•	DRS_Rule_MA_<datastore name>
+•	DRS_Rule_MA__<datastore name>_
 
 The workstation used to run the script must have access to the following systems and TCP ports:
-•	TCP 9440 for both Nutanix clusters virtual IP addresses
-•	TCP 443 for vCenter
-•	TCP 22 for CVMs of the Nutanix cluster used in the script parameter -cluster
+•	**TCP 9440** for both Nutanix clusters virtual IP addresses
+•	**TCP 443** for vCenter
+•	**TCP 22** for CVMs of the Nutanix cluster used in the script parameter -cluster
 
 # Planned Failovers
-The parameter -pd is used to control which protection domains are failed over. You can use either a single protection domain name, a comma separated list of protection domain names or all.
-You specify the name of the Nutanix cluster with the -cluster parameter.  This can be an IP address of an FQDN.
-If you do not want to be prompted for credentials every time you run this command, you can use the -prismCreds <name of credentials file> and -vcenterCreds <name of credentials file> to generate encrypted credentials file.
+The parameter `-pd` is used to control which protection domains are failed over. You can use either a single protection domain name, a comma separated list of protection domain names or all.
+You specify the name of the Nutanix cluster with the `-cluster` parameter.  This can be an IP address of an FQDN.
+If you do not want to be prompted for credentials every time you run this command, you can use the `-prismCreds` _<name of credentials file>_ and `-vcenterCreds` _<name of credentials file>_ to generate encrypted credentials file. 
 Example of failing over all metro availability protection domains for a Nutanix cluster:
-./invoke-MaFailover.ps1 -cluster mynutanixcluster1.local -prismCreds MyNutanixCredentials -vcenterCreds MyVcenterCredentials -pd all
+`./invoke-MaFailover.ps1 -cluster mynutanixcluster1.local -prismCreds MyNutanixCredentials -vcenterCreds MyVcenterCredentials -pd all`
 The script will:
 1.	Try to connect the Nutanix cluster and retrieve cluster information
 2.	Extract the Nutanix cluster name, vCenter IP address and check if DRS is enabled
@@ -61,17 +61,18 @@ The script will:
 9.	Update DRS rules for the specified protection domains (using the datastore name as an index)
 10.	Wait until DRS moves all VMs off hosts of the Nutanix cluster
 a.	If any virtual machines are powered off in one of the metro enabled containers, they will be migrated to a random host on the other site
-b.	If any virtual machines have DRS overrides, the script will by default prompt the user if they want to remove the DRS override permanently. This behavior can be changed to default by using the -restOverrides parameter
+b.	If any virtual machines have DRS overrides, the script will by default prompt the user if they want to remove the DRS override permanently. This behavior can be changed to default by using the `-resetOverrides` parameter
 11.	Promote protection domains on the remote site
 12.	Re-enable replication on protection domains from the remote site
 
 # Planned Failover and Maintenance Mode:
-To put ESXi hosts in maintenance mode, simply add the -action maintenance parameter.  Note that this will also require specifying CVM credentials with the -cvmCreds <credentials file name> (this file gets generated automatically the first time you run this parameter).
-Note that you cannot specify partial protection domains when using -action as all protection domains must be failed over.
-If some virtual machines are not protected by metro availability on the Nutanix cluster, you will have to move them manually off the Nutanix cluster ESXi hosts, or you can use the -shutdownUvms parameter to power them down cleanly before the Nutanix cluster is stopped.  If VMs haven’t cleanly powered down after a default period of 300 seconds (5 minutes), they will be forced powered off.  The time period to wait before forcing power off can be controlled using the -timer parameter (specified in seconds).
-If you ran the script but it failed to stop the Nutanix cluster because there were remaining powered on virtual machines, you can use the -skipfailover parameter to resume script execution to the part where the Nutanix cluster is stopped, CVM shut down, and ESXi hosts put in maintenance mode.
+To put ESXi hosts in maintenance mode, simply add the `-action maintenance` parameter.  
+Note that this will also require specifying CVM credentials with the `-cvmCreds` _<credentials file name>_ (this file gets generated automatically the first time you run this parameter).
+Note that you cannot specify partial protection domains when using `-action` as all protection domains must be failed over. 
+If some virtual machines are not protected by metro availability on the Nutanix cluster, you will have to move them manually off the Nutanix cluster ESXi hosts, or you can use the `-shutdownUvms` parameter to power them down cleanly before the Nutanix cluster is stopped.  If VMs haven’t cleanly powered down after a default period of **300 seconds** (5 minutes), they will be forced powered off.  The time period to wait before forcing power off can be controlled using the `-timer` parameter (specified in seconds). 
+If you ran the script but it failed to stop the Nutanix cluster because there were remaining powered on virtual machines, you can use the `-skipfailover` parameter to resume script execution to the part where the Nutanix cluster is stopped, CVM shut down, and ESXi hosts put in maintenance mode. 
 Example:
-./invoke-MaFailover.ps1 -cluster mynutanixcluster1.local -prismCreds MyNutanixCredentials -vcenterCreds MyVcenterCredentials -cvmCreds MyCvmCredentials -action maintenance
+`./invoke-MaFailover.ps1 -cluster mynutanixcluster1.local -prismCreds MyNutanixCredentials -vcenterCreds MyVcenterCredentials -cvmCreds MyCvmCredentials -action maintenance` 
 In addition to all the steps ran for failing over protection domains, the script will:
 1.	Try to ssh to the first CVM in the Nutanix cluster
 2.	Once all protection domains have been failed over and re-enabled, send the Nutanix cluster stop command to the first CVM in the cluster
@@ -79,12 +80,12 @@ In addition to all the steps ran for failing over protection domains, the script
 4.	Put all ESXi hosts of the specified Nutanix cluster in maintenance mode
 
 # Planned Failovers and Hosts Shutdown
-To shut down ESXi hosts after protection domains have been failed over, simply use the -action shutdown parameter.  Note that this will also require specifying CVM credentials with the -cvmCreds <credentials file name> (this file gets generated automatically the first time you run this parameter).
-Note that you cannot specify partial protection domains when using -action as all protection domains must be failed over.
-If some virtual machines are not protected by metro availability on the Nutanix cluster, you will have to move them manually off the Nutanix cluster ESXi hosts, or you can use the -shutdownUvms parameter to power them down cleanly before the Nutanix cluster is stopped.  If VMs haven’t cleanly powered down after a default period of 300 seconds (5 minutes), they will be forced powered off.  The time period to wait before forcing power off can be controlled using the -timer parameter (specified in seconds).
-If you ran the script but it failed to stop the Nutanix cluster because there were remaining powered on virtual machines, you can use the -skipfailover parameter to resume script execution to the part where the Nutanix cluster is stopped, CVM shut down, ESXi hosts put in maintenance mode and then shut down.
+To shut down ESXi hosts after protection domains have been failed over, simply use the `-action shutdown` parameter.  Note that this will also require specifying CVM credentials with the `-cvmCreds` _<credentials file name>_ (this file gets generated automatically the first time you run this parameter). 
+Note that you cannot specify partial protection domains when using `-action` as all protection domains must be failed over. 
+If some virtual machines are not protected by metro availability on the Nutanix cluster, you will have to move them manually off the Nutanix cluster ESXi hosts, or you can use the `-shutdownUvms` parameter to power them down cleanly before the Nutanix cluster is stopped.  If VMs haven’t cleanly powered down after a default period of **300 seconds** (5 minutes), they will be forced powered off.  The time period to wait before forcing power off can be controlled using the `-timer` parameter (specified in seconds). 
+If you ran the script but it failed to stop the Nutanix cluster because there were remaining powered on virtual machines, you can use the `-skipfailover` parameter to resume script execution to the part where the Nutanix cluster is stopped, CVM shut down, ESXi hosts put in maintenance mode and then shut down. 
 Example:
-./invoke-MaFailover.ps1 -cluster mynutanixcluster1.local -prismCreds MyNutanixCredentials -vcenterCreds MyVcenterCredentials -cvmCreds MyCvmCredentials -action shutdown
+`./invoke-MaFailover.ps1 -cluster mynutanixcluster1.local -prismCreds MyNutanixCredentials -vcenterCreds MyVcenterCredentials -cvmCreds MyCvmCredentials -action shutdown` 
 In addition to all the steps ran for failing over protection domains and moving ESXi hosts in maintenance mode, the script will:
 1.	Send the VMhost shutdown command for all ESXi hosts in the given Nutanix cluster thru vCenter.
 
@@ -94,7 +95,7 @@ If you previously used the maintenance or shutdown action command with the scrip
 2.	Move the ESXi hosts out of maintenance mode in vCenter
 3.	Power on CVMs on the ESXi hosts
 4.	SSH to a CVM and run the cluster start command.
-5.	Re-enable replication for all protection domains (you can use the -reEnableOnly parameter with the script to facilitate that if you have a lot of protection domains)
+5.	Re-enable replication for all protection domains (you can use the `-reEnableOnly` parameter with the script to facilitate that if you have a lot of protection domains)
 6.	Migrate/Failover protection domains to where they were initially using the script
 
 # September 2021 Updates: unplanned failovers and failbacks, custom DRS objects and limiting impact of having multiple metro protection domains
