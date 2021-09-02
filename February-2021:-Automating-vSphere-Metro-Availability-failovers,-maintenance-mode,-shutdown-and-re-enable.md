@@ -97,6 +97,21 @@ If you previously used the maintenance or shutdown action command with the scrip
 5.	Re-enable replication for all protection domains (you can use the -reEnableOnly parameter with the script to facilitate that if you have a lot of protection domains)
 6.	Migrate/Failover protection domains to where they were initially using the script
 
+# September 2021 Updates: unplanned failovers and failbacks, custom DRS objects and limiting impact of having multiple metro protection domains
+There are now a number of additional parameters aimed at facilitating unplanned failovers and failbacks for complex environments:
+1. The `unplanned` parameter will try to ping the remote site, and if it can't, it will promote the specified metro protection domains which are in standby mode if they are not protected by a witness.
+2. The `DisableOnly` parameter will disable metro protection domains which are active but in decoupled mode on the target cluster, this is meant to be used as a failback step right after the cluster that went down is brought back up.  It can then be followed by a `reEnableOnly` on the other cluster to resume replication. 
+3. Each metro protection domain re-enable is now followed by a 2 minutes pause to limit impact on the cerebro service. This delay can be changed with the `reEnableDelay` parameter.  The default 120 seconds are based on recommendations by Nutanix engineering.  In addition, a maximum of 3 concurrent replication will occur at any given time. This can be controlled with the `maxConcurrentRepl` parameter.
+4. You can define your own DRS custom objects by editing the customization section at the beginning of the script.  This lets you specify host and vm group names for each cluster in your environment as well as rule names. This is useful if, for example, you do not have a DRS rule per container but one per cluster.
+
+Finally, when doing planned or unplanned failovers, the list of processed protection domains is now exported to a csv file in the working directory.  This csv file can be specified as input with the `pd` parameter to facilitate failback operations.
+
+As a reminder, to failback after an unplanned failover, you would:
+1. Power back on the cluster in the datacenter that had a disaster,
+2. Use the `DisableOnly` parameter on that cluster,
+3. Use the `reEnableOnly` parameter on the other cluster to restore replication for all protection domains,
+4. Do a planned failover from the cluster targeted in step 3 to the cluster targeted in step 2 using the csv file created during the unplanned failover as a source list for protection domains.
+
 # Example output for maintenance mode execution:
 In the first step, the script checks it can connect to all components and that everything is in order:
 ![step1](https://i.imgur.com/xqpaNi1.png)
